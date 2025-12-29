@@ -12,8 +12,13 @@ describe('Telegram Client', () => {
     const result = await sendMessage('test');
     expect(result).toBe(false);
 
-    process.env.TELEGRAM_BOT_TOKEN = originalToken;
-    process.env.TELEGRAM_CHAT_ID = originalChatId;
+    // Restore or delete based on original state
+    if (originalToken !== undefined) {
+      process.env.TELEGRAM_BOT_TOKEN = originalToken;
+    }
+    if (originalChatId !== undefined) {
+      process.env.TELEGRAM_CHAT_ID = originalChatId;
+    }
   });
 
   test('sendCharts requires valid URLs', async () => {
