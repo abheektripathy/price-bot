@@ -18,6 +18,11 @@ describe('Message Formatter', () => {
     chartUrl: 'https://example.com/chart',
   };
 
+  test('formatNumber abbreviates trillions', () => {
+    expect(formatNumber(1000000000000)).toBe('$1.0T');
+    expect(formatNumber(2500000000000)).toBe('$2.5T');
+  });
+
   test('formatNumber abbreviates billions', () => {
     expect(formatNumber(824500000000)).toBe('$824.5B');
     expect(formatNumber(28400000000)).toBe('$28.4B');
@@ -32,11 +37,19 @@ describe('Message Formatter', () => {
     expect(formatNumber(1234.56)).toBe('$1,234.56');
   });
 
+  test('formatNumber handles zero', () => {
+    expect(formatNumber(0)).toBe('$0.00');
+  });
+
   test('formatPercent adds sign and emoji', () => {
     expect(formatPercent(3.45)).toContain('🟢');
     expect(formatPercent(3.45)).toContain('+3.45%');
     expect(formatPercent(-1.23)).toContain('🔴');
     expect(formatPercent(-1.23)).toContain('-1.23%');
+  });
+
+  test('formatPercent handles null', () => {
+    expect(formatPercent(null)).toBe('N/A');
   });
 
   test('formatMessage creates two-tier structure', () => {
