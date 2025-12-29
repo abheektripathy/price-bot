@@ -8,18 +8,16 @@ export async function fetchCoinData(): Promise<CoinData[]> {
   const ids = COINS.map(c => c.id).join(',');
   const url = `${COINGECKO_API_BASE}/simple/price?ids=${ids}&vs_currencies=usd&include_market_cap=true&include_24hr_vol=true&include_24hr_change=true&include_1h_change=true&include_7d_change=true`;
 
-  try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT);
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT);
 
+  try {
     const response = await fetch(url, {
       signal: controller.signal,
       headers: {
         'Accept': 'application/json',
       },
     });
-
-    clearTimeout(timeoutId);
 
     if (!response.ok) {
       console.error(`CoinGecko API error: ${response.status} ${response.statusText}`);
@@ -58,5 +56,7 @@ export async function fetchCoinData(): Promise<CoinData[]> {
       console.error('Error fetching coin data:', error);
     }
     return [];
+  } finally {
+    clearTimeout(timeoutId);
   }
 }
