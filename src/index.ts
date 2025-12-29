@@ -6,6 +6,12 @@ import { sendMessage, sendCharts } from './telegram';
 async function main() {
   console.log('🚀 Starting crypto price bot...');
 
+  // Validate environment variables
+  if (!process.env.TELEGRAM_BOT_TOKEN || !process.env.TELEGRAM_CHAT_ID) {
+    console.error('❌ Missing required environment variables: TELEGRAM_BOT_TOKEN and/or TELEGRAM_CHAT_ID');
+    process.exit(1);
+  }
+
   // Fetch coin data
   console.log('📡 Fetching data from CoinGecko...');
   const coins = await fetchCoinData();
